@@ -52,24 +52,23 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Rutas públicas
                 .requestMatchers("/", "/index.html").permitAll()
-                .requestMatchers("/api/v1/auth/**", "/api/auth/**").permitAll()
-                .requestMatchers("/h2-console/**").permitAll()
+                .requestMatchers("/api/v1/auth/login", "/api/v1/auth/registro").permitAll()
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/productos/**", "/api/productos/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/categorias/**", "/api/categorias/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/productos/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/categorias/**").permitAll()
                 .requestMatchers("/error").permitAll()
 
                 // Gestión de productos y categorías (solo Admin)
-                .requestMatchers(HttpMethod.POST, "/api/v1/productos/**", "/api/productos/**").hasAuthority("ROLE_ADMIN")
-                .requestMatchers(HttpMethod.PUT, "/api/v1/productos/**", "/api/productos/**").hasAuthority("ROLE_ADMIN")
-                .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/**", "/api/productos/**").hasAuthority("ROLE_ADMIN")
-                .requestMatchers(HttpMethod.POST, "/api/v1/categorias/**", "/api/categorias/**").hasAuthority("ROLE_ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/v1/productos/**").hasAuthority("ROLE_ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/v1/productos/**").hasAuthority("ROLE_ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/**").hasAuthority("ROLE_ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/v1/categorias/**").hasAuthority("ROLE_ADMIN")
 
                 // Gestión de usuarios (solo Admin)
-                .requestMatchers("/api/v1/usuarios/**", "/api/usuarios/**").hasAuthority("ROLE_ADMIN")
+                .requestMatchers("/api/v1/usuarios/**").hasAuthority("ROLE_ADMIN")
 
                 // Boletas (Admin y Vendedor pueden ver todas, Cliente puede emitir y ver las suyas)
-                .requestMatchers("/api/v1/boletas/**", "/api/boletas/**").authenticated()
+                .requestMatchers("/api/v1/boletas/**").authenticated()
 
                 // Cualquier otra solicitud requiere autenticación
                 .anyRequest().authenticated()

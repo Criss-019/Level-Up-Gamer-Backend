@@ -17,7 +17,7 @@ public class HomeController {
     @Operation(summary = "Página de inicio y estado de la API")
     public ResponseEntity<?> home() {
         Map<String, Object> resp = new LinkedHashMap<>();
-        resp.put("proyecto", "Level-Up Gamer - Backend API REST (Spring Boot 3 + MySQL)");
+        resp.put("proyecto", "Level-Up Gamer - Backend API REST (Spring Boot + MySQL)");
         resp.put("estado", "ONLINE Y OPERACIONAL");
         resp.put("base_de_datos", "MySQL Server (level_up_gamer_db en puerto 3306)");
         resp.put("swagger_ui", "http://localhost:8089/swagger-ui/index.html");

@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping({"/api/v1/boletas", "/api/boletas"})
+@RequestMapping("/api/v1/boletas")
 @CrossOrigin(origins = "*")
 @Tag(name = "Boletas y Órdenes", description = "Endpoints para registro y consulta de compras/boletas")
 public class BoletaController {

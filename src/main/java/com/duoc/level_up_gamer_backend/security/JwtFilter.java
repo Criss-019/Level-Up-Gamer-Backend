@@ -30,9 +30,8 @@ public class JwtFilter extends OncePerRequestFilter {
         String path = request.getServletPath();
         return path.equals("/") ||
                path.equals("/index.html") ||
-               path.startsWith("/api/v1/auth/") ||
-               path.startsWith("/api/auth/") ||
-               path.startsWith("/h2-console") ||
+               path.equals("/api/v1/auth/login") ||
+               path.equals("/api/v1/auth/registro") ||
                path.startsWith("/swagger-ui") ||
                path.startsWith("/v3/api-docs");
     }

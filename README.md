@@ -59,9 +59,9 @@ Al iniciar la aplicación, `DataInitializer.java` verifica y genera automáticam
 
 | Rol | Correo Electrónico (Email) | Contraseña | Vistas y Permisos Asociados |
 | :--- | :--- | :--- | :--- |
-| **`ROLE_ADMIN`** | `admin@levelup.com` | `admin123` | **Acceso Total:** CRUD de Productos, Categorías, Órdenes y Gestión de Usuarios y Roles. |
-| **`ROLE_VENDEDOR`** | `vendedor@levelup.com` | `vendedor123` | **Panel de Ventas:** Visualización de catálogo y detalle de stock, auditoría y detalle de órdenes/boletas. **Sin acceso a usuarios ni respaldos.** |
-| **`ROLE_CLIENTE`** | `cliente@levelup.com` | `cliente123` | **Tienda Pública:** Catálogo público, carrito y emisión de boletas personales. |
+| **`ROLE_ADMIN`** | `admin` / `admin@duoc.cl` | `admin123` | **Acceso Total:** CRUD de Productos, Categorías, Órdenes y Gestión de Usuarios y Roles. |
+| **`ROLE_VENDEDOR`** | `vendedor` / `vendedor@duoc.cl` | `vendedor123` | **Panel de Ventas:** Visualización de catálogo y detalle de stock, auditoría y detalle de órdenes/boletas. **Sin acceso a usuarios ni respaldos.** |
+| **`ROLE_CLIENTE`** | `cliente` / `juan.perez@gmail.com` | `user123` | **Tienda Pública:** Catálogo público, carrito y emisión de boletas personales. |
 
 ---
 
@@ -132,7 +132,7 @@ Una vez levantado el servidor, la documentación OpenAPI 3.0 con soporte para **
 🔗 **OpenAPI JSON:** `http://localhost:8089/v3/api-docs`
 
 > **Instrucciones para autorizar en Swagger:**
-> 1. Iniciar sesión en `POST /api/v1/auth/login` con `admin@levelup.com` / `admin123`.
+> 1. Iniciar sesión en `POST /api/v1/auth/login` con `admin@duoc.cl` / `admin123` (o `admin`).
 > 2. Copiar el token recibido en la respuesta.
 > 3. Hacer clic en el botón verde **Authorize** (candado arriba a la derecha) y pegar el token.
 > 4. Los endpoints privados (`POST /api/v1/productos`, etc.) se ejecutarán con autorización exitosa.

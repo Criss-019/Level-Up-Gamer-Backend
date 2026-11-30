@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping({"/api/v1/auth", "/api/auth"})
+@RequestMapping("/api/v1/auth")
 @CrossOrigin(origins = "*")
 @Tag(name = "Autenticación", description = "Endpoints para inicio de sesión, registro y perfil de usuarios")
 public class AuthController {

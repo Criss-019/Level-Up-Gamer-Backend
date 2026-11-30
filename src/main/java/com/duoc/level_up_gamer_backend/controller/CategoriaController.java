@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping({"/api/v1/categorias", "/api/categorias"})
+@RequestMapping("/api/v1/categorias")
 @CrossOrigin(origins = "*")
 @Tag(name = "Categorías", description = "Endpoints para consultar y administrar categorías de productos")
 public class CategoriaController {

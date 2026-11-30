@@ -79,12 +79,12 @@ public class BoletaService {
 
                 if (prod != null) {
                     int cant = itemDto.getCantidad() != null ? itemDto.getCantidad() : 1;
-                    // Descontar stock
-                    if (prod.getStock() >= cant) {
-                        prod.setStock(prod.getStock() - cant);
-                    } else {
-                        prod.setStock(0);
+                    // Validar y descontar stock
+                    if (prod.getStock() < cant) {
+                        throw new RuntimeException("Stock insuficiente para el producto: " + prod.getNombre()
+                                + " (disponible: " + prod.getStock() + ", solicitado: " + cant + ")");
                     }
+                    prod.setStock(prod.getStock() - cant);
                     productoRepository.save(prod);
 
                     DetalleBoleta det = new DetalleBoleta();
